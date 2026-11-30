@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOID | Contemporary Streetwear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">VOID.</a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#collection">Collection</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="menu" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main class="hero" id="home">
+
+        <div class="hero-content">
+            <p class="subtitle">NEW COLLECTION 2026</p>
+
+            <h1>WEAR YOUR<br>IDENTITY.</h1>
+
+            <p class="description">
+                Redefine your style. Express who you are.
+                Discover the latest in contemporary streetwear.
+            </p>
+
+            <a href="#collection" class="hero-btn">
+                EXPLORE COLLECTION →
+            </a>
+        </div>
+
+        <div class="hero-bottom">
+            <span>EST. FOR THE BOLD.</span>
+            <span>01 / 03</span>
+        </div>
+
+    </main>
+
+    <!-- COLLECTION SECTION -->
+    <section class="collection" id="collection">
+
+        <p class="subtitle">DISCOVER THE LATEST</p>
+        <h2>OUR COLLECTION</h2>
+
+        <!-- PRODUCT CARDS -->
+        <div class="product-container" id="products">
+
+            <div class="product-card">
+                <img src="products/tshirt.jpg" alt="Oversized T-shirt">
+                <h3>OVERSIZED T-SHIRT</h3>
+                <p>৳ 1,200</p>
+
+                <button class="add-cart" data-name="Oversized T-shirt" data-price="1200">
+                    ADD TO CART +
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="products/jeans.jpg" alt="Baggy jeans">
+                <h3>BAGGY JEANS</h3>
+                <p>৳ 2,200</p>
+
+                <button class="add-cart" data-name="Baggy Jeans" data-price="2200">
+                    ADD TO CART +
+                </button>
+            </div>
+
+            <div class="product-card">
+                <img src="products/hoodie.jpg" alt="Streetwear hoodie">
+                <h3>STREETWEAR HOODIE</h3>
+                <p>৳ 3,000</p>
+
+                <button class="add-cart" data-name="Streetwear Hoodie" data-price="3000">
+                    ADD TO CART +
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SHOPPING CART SECTION -->
+    <section class="cart" id="cart">
+
+        <p class="subtitle">YOUR SELECTION</p>
+        <h2>SHOPPING CART</h2>
+
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is currently empty.</p>
+        </div>
+
+        <div class="cart-total">
+            <h3>SUBTOTAL: <span id="subtotal">৳ 0</span></h3>
+            <h3>TOTAL: <span id="total">৳ 0</span></h3>
+
+            <button class="checkout-btn">
+                PROCEED TO CHECKOUT →
+            </button>
+        </div>
+
+            <!-- CUSTOMER CHECKOUT FORM -->
+        <div class="checkout-form" id="checkout-form">
+
+            <h2>DELIVERY DETAILS</h2>
+
+            <div class="order-summary">
+                <h3>YOUR ORDER SUMMARY</h3>
+                <div id="order-summary-items"></div>
+            </div>
+
+            <form id="customer-form">
+
+                <input type="text" id="customer-name"
+                    placeholder="Full Name" required>
+
+                <input type="tel" id="customer-phone"
+                    placeholder="Phone Number" required>
+
+                <textarea id="customer-address"
+                    placeholder="Full Delivery Address" required></textarea>
+
+                <button type="submit" class="place-order-btn">
+                    PLACE ORDER →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <p class="subtitle">WHO WE ARE</p>
+
+        <h2>MORE THAN JUST CLOTHING.</h2>
+
+        <p>
+            VOID represents individuality, confidence and self-expression.
+            We bring modern streetwear to those who dare to stand out.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>VOID.</h2>
+        <p>WEAR YOUR IDENTITY.</p>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/saha.n9387/?hl=en" target="_blank">INSTAGRAM</a>
+            <a href="https://www.facebook.com/arifin.sahan.2025/" target="_blank">FACEBOOK</a>
+        </div>
+
+        <span>© 2026 VOID. ALL RIGHTS RESERVED.</span>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // MOBILE MENU
+
+        function toggleMenu() {
+            const nav = document.querySelector(".navbar nav");
+            nav.classList.toggle("active");
+        }
+
+        document.querySelectorAll(".navbar nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                document.querySelector(".navbar nav").classList.remove("active");
+            });
+        });
+
+        // SHOPPING CART
+
+        let cart = [];
+
+        const cartItems = document.getElementById("cart-items");
+        const subtotal = document.getElementById("subtotal");
+        const total = document.getElementById("total");
+        const cartCount = document.getElementById("cart-count");
+        const checkoutForm = document.getElementById("checkout-form");
+const orderSummaryItems = document.getElementById("order-summary-items");
+const customerForm = document.getElementById("customer-form");
+
+        // ADD PRODUCTS TO CART
+
+        document.querySelectorAll(".add-cart").forEach(button => {
+            button.addEventListener("click", () => {
+
+                const name = button.dataset.name;
+                const price = Number(button.dataset.price);
+
+                const existingItem = cart.find(item => item.name === name);
+
+             if (existingItem) {
+    existingItem.quantity++;
+} else {
+    cart.push({
+        name: name,
+        price: price,
+        quantity: 1
+    });
+}
+
+button.textContent = "ADDED TO CART ✓";
+
+setTimeout(() => {
+    button.textContent = "ADD TO CART +";
+}, 1200);
+
+renderCart();
+
+            });
+        });
+
+        // DISPLAY CART
+
+        function renderCart() {
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is currently empty.</p>';
+            } else {
+
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-row">
+
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p>৳ ${item.price.toLocaleString("en-BD")}</p>
+                        </div>
+
+                        <div class="cart-controls">
+                            <button data-action="decrease" data-index="${index}">−</button>
+                            <span>${item.quantity}</span>
+                            <button data-action="increase" data-index="${index}">+</button>
+                            <button data-action="remove" data-index="${index}">REMOVE</button>
+                        </div>
+
+                        <strong>
+                            ৳ ${(item.price * item.quantity).toLocaleString("en-BD")}
+                        </strong>
+
+                    </div>
+                `).join("");
+            }
+
+            const amount = cart.reduce((sum, item) => {
+                return sum + item.price * item.quantity;
+            }, 0);
+
+            subtotal.textContent = "৳ " + amount.toLocaleString("en-BD");
+            total.textContent = "৳ " + amount.toLocaleString("en-BD");
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        // CART QUANTITY AND REMOVE CONTROLS
+
+        cartItems.addEventListener("click", event => {
+
+            const button = event.target.closest("button");
+
+            if (!button) return;
+
+            const index = Number(button.dataset.index);
+            const action = button.dataset.action;
+
+            if (action === "increase") {
+                cart[index].quantity++;
+            }
+
+            if (action === "decrease") {
+                cart[index].quantity--;
+
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+
+            if (action === "remove") {
+                cart.splice(index, 1);
+            }
+
+            renderCart();
+        });
+
+// SHOW CHECKOUT FORM
+document.querySelector(".checkout-btn").addEventListener("click", () => {
+    if (cart.length === 0) {
+        alert("Your cart is empty! Add some products first.");
+        return;
+    }
+
+    orderSummaryItems.innerHTML = cart.map(item => `
+        <p>${item.name} × ${item.quantity} — ৳ ${(item.price * item.quantity).toLocaleString("en-BD")}</p>
+    `).join("");
+
+    checkoutForm.classList.add("active");
+    checkoutForm.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+// PLACE ORDER
+customerForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const customerName = document.getElementById("customer-name").value.trim();
+    const customerPhone = document.getElementById("customer-phone").value.trim();
+
+    const amount = cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
+
+    alert(
+        "ORDER PLACED SUCCESSFULLY!\n\n" +
+        "Thank you, " + customerName + "!\n" +
+        "Phone: " + customerPhone + "\n" +
+        "Order Total: ৳ " + amount.toLocaleString("en-BD") +
+        "\n\nThis is a demo order. No payment or delivery was arranged."
+    );
+
+    cart = [];
+    renderCart();
+    customerForm.reset();
+    checkoutForm.classList.remove("active");
+});
+    </script>
+
+</body>
+</html>
